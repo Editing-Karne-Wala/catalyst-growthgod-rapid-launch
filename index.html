@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalyst Rapid Launch Agent — GrowthGod Edition</title>
+  <meta name="description" content="An autonomous AI-powered 3-day marketing launch pipeline. Daisy-chained LLM copywriting engine for GrowthGod." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== PARTICLE CANVAS ===== -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ===== HEADER ===== -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <span class="logo-name">Catalyst</span>
+          <span class="logo-sub">Rapid Launch Agent</span>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-mode" id="mode-badge">🟡 Demo Mode</span>
+        <span class="badge badge-status" id="status-badge">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Built for GrowthGod by Catalyst AI</div>
+      <h1 class="hero-title">
+        Your Entire <span class="gradient-text">3-Day Launch</span><br />
+        Generated in <span class="gradient-text">60 Seconds</span>
+      </h1>
+      <p class="hero-subtitle">
+        A 4-step daisy-chained AI copywriting engine that transforms any raw offer brief 
+        into a complete marketing launch suite — Facebook Ads, VSL Script, Advertorial, 
+        and Landing Page — structured as JSON, ready for n8n → Webflow → GoHighLevel.
+      </p>
+      <button class="cta-button" id="start-btn" onclick="scrollToSection('pipeline')">
+        <span>Launch The Pipeline</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== PIPELINE VISUALIZATION ===== -->
+  <section id="pipeline">
+    <div class="section-header">
+      <h2>The 4-Step Daisy Chain</h2>
+      <p>Each step's output becomes the creative input for the next. Every link in the chain builds on what came before.</p>
+    </div>
+
+    <div class="pipeline-grid">
+      <div class="pipeline-card" id="step-1-card" data-step="1">
+        <div class="card-day">DAY 1</div>
+        <div class="card-step-num">01</div>
+        <div class="card-icon">📣</div>
+        <h3>Facebook Ad Copy</h3>
+        <p>2 high-converting ad variants — Cold Traffic (Pain-Led) and Warm Retargeting (Curiosity Hook)</p>
+        <div class="card-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="card-status" id="step-1-status">Pending</div>
+      </div>
+
+      <div class="pipeline-connector">
+        <div class="connector-line"></div>
+        <div class="connector-label">headline themes →</div>
+      </div>
+
+      <div class="pipeline-card" id="step-2-card" data-step="2">
+        <div class="card-day">DAY 2</div>
+        <div class="card-step-num">02</div>
+        <div class="card-icon">🎬</div>
+        <h3>Video Sales Letter</h3>
+        <p>Full 18-minute VSL script — 6 structural narrative sections using NLP persuasion frameworks</p>
+        <div class="card-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="card-status" id="step-2-status">Pending</div>
+      </div>
+
+      <div class="pipeline-connector">
+        <div class="connector-line"></div>
+        <div class="connector-label">story arc →</div>
+      </div>
+
+      <div class="pipeline-card" id="step-3-card" data-step="3">
+        <div class="card-day">DAY 2</div>
+        <div class="card-step-num">03</div>
+        <div class="card-icon">📰</div>
+        <h3>Long-Form Advertorial</h3>
+        <p>Editorial-style article that educates and converts — built on the VSL's narrative spine</p>
+        <div class="card-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="card-status" id="step-3-status">Pending</div>
+      </div>
+
+      <div class="pipeline-connector">
+        <div class="connector-line"></div>
+        <div class="connector-label">all outputs converge →</div>
+      </div>
+
+      <div class="pipeline-card" id="step-4-card" data-step="4">
+        <div class="card-day">DAY 3</div>
+        <div class="card-step-num">04</div>
+        <div class="card-icon">🚀</div>
+        <h3>Landing Page Copy</h3>
+        <p>Complete hero, benefits, social proof, and FAQ — synthesized from ALL prior 3 steps</p>
+        <div class="card-status" id="step-4-status">Pending</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFER BRIEF INPUT ===== -->
+  <section id="offer-input">
+    <div class="section-header">
+      <h2>Offer Brief Input</h2>
+      <p>This is the raw product data that feeds the pipeline. In production, this arrives via n8n HTTP webhook.</p>
+    </div>
+
+    <div class="input-container">
+      <div class="input-row">
+        <div class="input-group">
+          <label for="product-name">Product Name</label>
+          <input type="text" id="product-name" value="Scale Without Sacrifice" />
+        </div>
+        <div class="input-group">
+          <label for="product-type">Product Type</label>
+          <input type="text" id="product-type" value="High-Ticket Online Coaching Program" />
+        </div>
+        <div class="input-group">
+          <label for="price-point">Price Point</label>
+          <input type="text" id="price-point" value="$3,997" />
+        </div>
+      </div>
+      <div class="input-group full-width">
+        <label for="target-audience">Target Audience</label>
+        <textarea id="target-audience" rows="2">Ambitious entrepreneurs and agency owners doing $10k-$50k/month who are burnt out and can't scale further without hiring more people.</textarea>
+      </div>
+      <div class="input-group full-width">
+        <label for="core-promise">Core Promise</label>
+        <textarea id="core-promise" rows="2">Go from operator to CEO: Replace yourself in your business using systems, AI, and a lean team, so the business scales WITHOUT your daily involvement.</textarea>
+      </div>
+      <div class="input-group full-width">
+        <label for="unique-mechanism">Unique Mechanism</label>
+        <textarea id="unique-mechanism" rows="2">The 3-Phase CEO Liberation Framework: (1) Systemize, (2) Delegate via AI-Automation, (3) Scale.</textarea>
+      </div>
+      <div class="input-group full-width">
+        <label for="brand-voice">Brand Voice</label>
+        <textarea id="brand-voice" rows="2">Authoritative, Direct, NLP-driven. Speak as if you know exactly what they are feeling. Use 'you' constantly. Avoid corporate speak.</textarea>
+      </div>
+
+      <div class="launch-controls">
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="demo-mode-btn" onclick="setMode('demo')">🟡 Demo Mode</button>
+          <button class="mode-btn" id="live-mode-btn" onclick="setMode('live')">🟢 Live Mode</button>
+        </div>
+        <div class="api-key-input" id="api-key-container" style="display:none;">
+          <input type="password" id="api-key" placeholder="Enter OpenAI API Key for live LLM inference..." />
+        </div>
+        <button class="cta-button launch-btn" id="launch-btn" onclick="runPipeline()">
+          <span>⚡ Execute Rapid Launch Pipeline</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUTPUT SECTION ===== -->
+  <section id="output-section" style="display:none;">
+    <div class="section-header">
+      <h2>Launch Suite Output</h2>
+      <p>Complete 3-day launch package generated autonomously by Catalyst AI.</p>
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="tab-bar">
+      <button class="tab active" data-tab="ads" onclick="switchTab('ads')">📣 Facebook Ads</button>
+      <button class="tab" data-tab="vsl" onclick="switchTab('vsl')">🎬 VSL Script</button>
+      <button class="tab" data-tab="advertorial" onclick="switchTab('advertorial')">📰 Advertorial</button>
+      <button class="tab" data-tab="landing" onclick="switchTab('landing')">🚀 Landing Page</button>
+      <button class="tab" data-tab="json" onclick="switchTab('json')">{ } Raw JSON</button>
+    </div>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content active" id="tab-ads"></div>
+    <div class="tab-content" id="tab-vsl"></div>
+    <div class="tab-content" id="tab-advertorial"></div>
+    <div class="tab-content" id="tab-landing"></div>
+    <div class="tab-content" id="tab-json"></div>
+  </section>
+
+  <!-- ===== N8N INTEGRATION ===== -->
+  <section id="integration">
+    <div class="section-header">
+      <h2>n8n Integration Ready</h2>
+      <p>The JSON output is structured to plug directly into your existing workflow automation.</p>
+    </div>
+    <div class="integration-grid">
+      <div class="integration-card">
+        <div class="int-icon">🔌</div>
+        <h3>HTTP Webhook Trigger</h3>
+        <p>POST your offer brief as JSON to trigger the pipeline automatically via n8n HTTP node.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-icon">⛓️</div>
+        <h3>Daisy-Chain Architecture</h3>
+        <p>Each step feeds context into the next. Headline themes → VSL hooks → Advertorial arcs → Landing page synthesis.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-icon">📤</div>
+        <h3>Auto-Push to Webflow</h3>
+        <p>Output JSON maps directly to Webflow CMS fields and GoHighLevel funnel components.</p>
+      </div>
+      <div class="integration-card">
+        <div class="int-icon">🤖</div>
+        <h3>Fully Autonomous</h3>
+        <p>No human intervention required. Input → Process → Output in under 60 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="app-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">⚡ Catalyst AI</span>
+        <span class="footer-sub">Rapid Launch Agent v1.0.0</span>
+      </div>
+      <div class="footer-right">
+        <span>Operator: Abhinav Dey</span>
+        <span>•</span>
+        <span>Built for GrowthGod (Maxwell Mayes)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
